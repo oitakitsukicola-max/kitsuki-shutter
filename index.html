@@ -59,7 +59,7 @@ body.pre #startOv{position:fixed;left:0;right:0;bottom:0;top:var(--hdr,56px);z-i
 .cert-g canvas{width:100%;height:auto;max-width:32px}
 .cert-no{margin:4px 0;font-size:13px}.cert-no b{display:block;font-size:26px;letter-spacing:.1em;color:#4b2c8f}
 .cert-t{margin:0 0 6px;font-size:13px;font-weight:700}
-.cert-m{margin:0 0 4px;font-size:12px;line-height:1.6}.cert-s{margin:0;font-size:10px;color:#7a5a00}
+.cert-m{margin:0 0 4px;font-size:12px;line-height:1.6}.cert-m small{font-size:11px;color:#7a5a00}.cert-s{margin:0;font-size:10px;color:#7a5a00}
 .cert .close{margin-top:8px;min-height:40px}
 .secpage{margin:8px 0 4px;padding:8px 10px;border-radius:10px;background:#1f1a33;color:#e8e2ff}
 .secpage h4{margin:0 0 6px;font-size:13px;color:#ffd60a}
@@ -278,7 +278,8 @@ button:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
     <ul class="cert-g" id="certGrid"></ul>
     <p class="cert-no">あなたの番号<b id="certNo"></b></p>
     <p class="cert-t">完成日時 <span id="certTime"></span></p>
-    <p class="cert-m">この画面をスクリーンショットして、<b>3月14日(日)</b>のイベント当日に会場でお見せください。景品をプレゼントいたします!</p>
+    <p class="cert-m"><b>3月14日(日)</b>のイベント当日、<b>このゲームを開いて</b>、この画面を会場でお見せください。景品をプレゼントいたします!<br><small>(念のため、スクリーンショットも残しておくと安心です)</small></p>
+    <p class="cert-s">※遊んだときと同じスマホ・同じアプリで開いてください。</p>
     <p class="cert-s">※景品はお一人さま1回かぎりです。受付で番号を記録します。</p>
     <div class="cert-done" id="certDone" hidden>受付済<small id="certDoneT"></small></div>
     <button class="staff" id="staffBtn" type="button">【スタッフ用】受付済みにする</button>
@@ -934,7 +935,7 @@ const RUBY_SRC=`[杵築市|きつきし][商工会|しょうこうかい][青年
 [坂下広場|さかしたひろば] [酢屋|すや] [薬用植物|やくようしょくぶつ] [桔梗|ききょう] [風車|かざぐるま] [最終日|さいしゅうび] [材料費|ざいりょうひ] [紹介文|しょうかいぶん]
 [撮影|さつえい] [写真|しゃしん] [名物|めいぶつ] [情報|じょうほう] [開催|かいさい] [一度|いちど] [日時|にちじ] [場所|ばしょ] [主催|しゅさい] [景色|けしき] [大会|たいかい] [容器|ようき] [無料|むりょう]
 [全身|ぜんしん] [半身|はんしん] [全部|ぜんぶ] [名前|なまえ] [栽培|さいばい] [面積|めんせき] [生薬|しょうやく] [横切|よこぎ] [忍者|にんじゃ] [元気|げんき] [掃除|そうじ] [宇宙人|うちゅうじん] [登録|とうろく] [結果|けっか] [美味|おい]
-[良|よ]い スタッフ[用|よう] [発見|はっけん] [侍|さむらい] [猫|ねこ] [受付済|うけつけず] [受付|うけつけ] [記録|きろく] [一人|ひとり] [武家屋敷|ぶけやしき] [石畳|いしだたみ] [坂道|さかみち] [見回|みまわ] [日|ひ]なた [散歩中|さんぽちゅう] [散歩|さんぽ] [塀|へい] [壁|かべ] [分|わ]から [馬|うま] [今|いま] [残|のこ] [大好|だいす]き [説明|せつめい] [押|お]す [証明|しょうめい] [日時|にちじ] [地図|ちず] [友|とも]だち [名物|めいぶつ] [全身|ぜんしん] [緑|みどり] [恥|は]ずかし [登場|とうじょう] [発信|はっしん] [景品|けいひん] [完成|かんせい] [会場|かいじょう] [当日|とうじつ] [番号|ばんごう] [受|う]け[取|と]り [回|かい] [登場|とうじょう] [隠|かく]れて [撮|と] [屋|や] シャイ[山|やま] シャイ[夫|お] シャイ[美|み] [出|だ]す [出|で] [他|ほか] [納|おさ]め [詳|くわ]しい [集|あつ] [押|お] [読|よ] [見立|みた] [同|おな]じ [入|い]れ [入|はい] [配|くば] [作|つく] [持|も] [帰|かえ] [方|かた] [遊|あそ] [角|かど] [緑|みどり] [光|ひか] [丸|まる] [写|うつ]っ [写|うつ]る [画面|がめん] [店|みせ] [仮|かり] [育|そだ] [広|ひろ] [根|ね] [昔|むかし] [使|つか] [開|ひら] [猫|ねこ] [走|はし] [通|とお] [子|こ] [人|ひと] [坂|さか] [見|み] [来|き] [行|い] [隠|かく] [待|ま] [枚目|まいめ] [大|おお]きく [枚|まい] [音|おと] [円|えん] [飛|と] [次|つぎ] [短|みじか]`;
+[良|よ]い [念|ねん] [安心|あんしん] スタッフ[用|よう] [発見|はっけん] [侍|さむらい] [猫|ねこ] [受付済|うけつけず]み [受付済|うけつけずみ] [受付|うけつけ] [記録|きろく] [一人|ひとり] [武家屋敷|ぶけやしき] [石畳|いしだたみ] [坂道|さかみち] [見回|みまわ] [日|ひ]なた [散歩中|さんぽちゅう] [散歩|さんぽ] [塀|へい] [壁|かべ] [分|わ]から [馬|うま] [今|いま] [残|のこ] [大好|だいす]き [説明|せつめい] [押|お]す [証明|しょうめい] [日時|にちじ] [地図|ちず] [友|とも]だち [名物|めいぶつ] [全身|ぜんしん] [緑|みどり] [恥|は]ずかし [登場|とうじょう] [発信|はっしん] [景品|けいひん] [完成|かんせい] [会場|かいじょう] [当日|とうじつ] [番号|ばんごう] [受|う]け[取|と]り [回|かい] [登場|とうじょう] [隠|かく]れて [撮|と] [屋|や] シャイ[山|やま] シャイ[夫|お] シャイ[美|み] [出|だ]す [出|で] [他|ほか] [納|おさ]め [詳|くわ]しい [集|あつ] [押|お] [読|よ] [見立|みた] [同|おな]じ [入|い]れ [入|はい] [配|くば] [作|つく] [持|も] [帰|かえ] [方|かた] [遊|あそ] [角|かど] [緑|みどり] [光|ひか] [丸|まる] [写|うつ]っ [写|うつ]る [画面|がめん] [店|みせ] [仮|かり] [育|そだ] [広|ひろ] [根|ね] [昔|むかし] [使|つか] [開|ひら] [猫|ねこ] [走|はし] [通|とお] [子|こ] [人|ひと] [坂|さか] [見|み] [来|き] [行|い] [隠|かく] [待|ま] [枚目|まいめ] [大|おお]きく [枚|まい] [音|おと] [円|えん] [飛|と] [次|つぎ] [短|みじか]`;
 const RUBY=RUBY_SRC.split(/\s+/).filter(Boolean).map(t=>{ const segs=[]; t.replace(/\[([^|\]]+)\|([^\]]+)\]|([^\[]+)/g,(m,a,b,c)=>{ segs.push(c!==undefined?[c,'']:[a,b]); }); return {key:segs.map(s=>s[0]).join(''),segs}; }).sort((a,b)=>b.key.length-a.key.length);
 const HASK=/[\u4e00-\u9fff々]/;
 function rubyFrag(str){
@@ -948,7 +949,7 @@ function rubyFrag(str){
   flush(); return f;
 }
 function rubyWalk(root){
-  const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>{ const p=n.parentElement; if(!p||!HASK.test(n.data)) return 2; if(p.closest('ruby,script,style,title,canvas')) return 2; return 1; }});
+  const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>{ const p=n.parentElement; if(!p||!HASK.test(n.data)) return 2; if(p.closest('ruby,script,style,title,canvas,.cert-done')) return 2; return 1; }});
   const list=[]; while(w.nextNode()) list.push(w.currentNode);
   list.forEach(n=>n.replaceWith(rubyFrag(n.data)));
 }
