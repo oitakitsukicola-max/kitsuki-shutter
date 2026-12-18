@@ -30,7 +30,9 @@
 @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
 body.pre .modes,body.pre .ctrl,body.endv .modes,body.endv .ctrl,body.cardv .modes,body.cardv .ctrl{visibility:hidden}
 body.cardv #cardOv{position:fixed;left:0;right:0;bottom:0;top:var(--hdr,56px);z-index:4;padding-bottom:max(12px,env(safe-area-inset-bottom))}
-#cardOv{overflow-y:auto}
+#cardOv{overflow-y:auto;gap:6px}
+#cardOv h2{font-size:clamp(16px,4.2cqh,21px)}
+.card{padding:10px 12px!important}.card .hd{margin-bottom:2px!important}
 #cardBtn{position:sticky;bottom:0;flex:none;box-shadow:0 -6px 14px rgba(0,0,0,.35)}
 body.endv #endOv{position:fixed;left:0;right:0;bottom:0;top:var(--hdr,56px);z-index:4;overflow-y:auto;padding-bottom:max(12px,env(safe-area-inset-bottom));justify-content:center}
 .zkbar{cursor:pointer}
@@ -112,14 +114,14 @@ button:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
 .ov p{margin:0;font-size:14px}
 .btn{min-height:46px;padding:6px 28px;border-radius:23px;background:var(--yel);color:#000;border:0;font-size:17px;font-weight:700}
 .btn2{min-height:40px;padding:4px 18px;border-radius:20px;background:rgba(255,255,255,.15);border:0;font-size:14px}
-.pola{display:block;flex:none;width:min(56%,180px,22dvh);padding:6px 6px 18px;background:#fff;border-radius:3px;box-shadow:0 6px 16px rgba(0,0,0,.45);transform:rotate(-2deg)}
+.pola{display:block;flex:none;width:min(48%,170px,17dvh);padding:6px 6px 18px;background:#fff;border-radius:3px;box-shadow:0 6px 16px rgba(0,0,0,.45);transform:rotate(-2deg)}
 .pola[hidden]{display:none}
 .card{width:100%;max-width:270px;background:#fff;color:#1c1c1e;border-radius:14px;padding:14px;text-align:left}
 .card .hd{display:flex;align-items:center;gap:10px;margin-bottom:6px}
 .screen .card canvas{position:static;inset:auto;width:48px;height:48px;flex:none;border-radius:10px;background:#f2ecfb}
 .card b{display:block;font-size:17px;color:#4b2c8f}
 .card small{display:block;font-size:12px;color:#6b6276}
-.card p{margin:0;font-size:13px;line-height:1.6}
+.card p{margin:0;font-size:clamp(12px,2.6cqh,13px);line-height:1.5}
 .card .tag{display:inline-block;margin-top:8px;padding:1px 8px;border-radius:9px;background:var(--kik);color:#fff;font-size:12px}
 .roll{flex:none;display:flex;gap:10px;width:100%;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px calc(50% - 11cqh);scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .roll::-webkit-scrollbar{display:none}
@@ -673,7 +675,8 @@ function step(t){
   else if(A.pre>0){ A.pre-=dt; A.obj.rustle=Math.max(A.obj.rustle||0,.12); } // 出てくる前に、植えこみがガサガサ
   else{
     A.t-=dt;
-    const target=A.phase==='out'?1:(A.phase==='peek'?.45:0);
+    if(A.peekK===undefined) A.peekK=findPeekK();
+    const target=A.phase==='out'?1:(A.phase==='peek'?A.peekK:0);
     A.k+=(target-A.k)*Math.min(1,dt*28); if(Math.abs(target-A.k)<.03) A.k=target;
     if(A.phase==='out') A.shy=Math.min(1,A.shy+dt*1.6);
     if(A.who==='shaio' && !A.noticed && A.phase==='out' && inFrame()){ A.noticed=true; A.t=Math.min(A.t,Math.max(.4,.75-level()*.3)); }
@@ -700,6 +703,23 @@ function propGeo(kind,d){ const key=kind+d; if(GEO[key]) return GEO[key];
     else { for(let x=0;x<cw/2;x++) if(D[(y*cw+x)*4+3]>60){ e=(cw/2-x)/sc; break; } } return e; };
   let narrow=1e9, wide=0; for(let yy=2;yy<CH;yy+=2){ const e=ext(yy); wide=Math.max(wide,e); if(yy>CH*.35&&yy<CH*.85) narrow=Math.min(narrow,e); }
   return GEO[key]={edge:narrow, full:wide+24}; }
+// 体のうち、見えている割合(隠れ場所の絵や、前を通るお侍さんにかくれていない部分)を、実際に数える
+const VC=document.createElement('canvas'); VC.width=300; VC.height=400; const vcx=VC.getContext('2d',{willReadFrequently:true});
+let visCache={t:-1,v:0};
+function visibleFrac(){ if(!A || A.who!=='shaio' || !IMG.bush) return A&&A.k>.92?1:0; if(visCache.t===tAll) return visCache.v;
+  const [x,y,s]=actorPos(), l=Math.max(0,Math.floor(x-34*s)), t=Math.max(0,Math.floor(y-145*s)), w=Math.min(300-l,Math.ceil(68*s)), h=Math.min(400-t,Math.ceil(147*s));
+  if(w<=0||h<=0||A.k<.06){ visCache={t:tAll,v:0}; return 0; }
+  vcx.setTransform(1,0,0,1,0,0); vcx.globalCompositeOperation='source-over'; vcx.clearRect(l,t,w,h);
+  shaio(vcx,x,y,s,null,0,A.d,A.v); const cnt=()=>{ const d=vcx.getImageData(l,t,w,h).data; let n=0; for(let i=3;i<d.length;i+=16) if(d[i]>100) n++; return n; };
+  const all=cnt(); if(!all){ visCache={t:tAll,v:0}; return 0; }
+  vcx.globalCompositeOperation='destination-out'; const az=A.obj.z||1;
+  objs.forEach(o=>{ if((o.z||1)<az && o!==A.obj) return; const pi=PROPIMG[o.kind], im=pi&&IMG[pi[0]]; if(!im) return; const z=o.z||1, ph=pi[1]*z, pw=ph*im.width/im.height; vcx.drawImage(im,o.wx-cam-pw/2,FY(z)-ph,pw,ph); });
+  if(HORSE){ const im=IMG['horse'+HORSE.f]||IMG.horse0, hw=HH*im.width/im.height; vcx.drawImage(im,HORSE.x,HFOOT-HH,hw,HH); }
+  vcx.globalCompositeOperation='source-over'; const v=cnt()/all; visCache={t:tAll,v}; return v; }
+// 半身でのぞく位置:体がちょうど半分見える位置を、絵の形から探す
+function findPeekK(){ if(!IMG.bush || !A || A.who!=='shaio') return .45; const k0=A.k, h0=HORSE; HORSE=null; let lo=0, hi=1;
+  for(let i=0;i<9;i++){ const m=(lo+hi)/2; A.k=m; visCache.t=-1; if(visibleFrac()<.5) lo=m; else hi=m; }
+  A.k=k0; HORSE=h0; visCache.t=-1; return Math.max(.12,Math.min(.6,(lo+hi)/2)); }
 function actorPos(){ const x=A.obj.wx-cam, kd=A.obj.kind;
   if(!IMG.bush) return [x+A.d*(kd==='bush'?74:66)*A.k,BASE,.8];
   const G=propGeo(kd,A.d||1), e=G.edge, f=G.full, k=A.k, off=k<.45?e*k/.45:e+(f-e)*(k-.45)/.55; // 半身(k=.45)で、体のまん中が絵のはしにくる
@@ -727,7 +747,7 @@ function render(){
   drawHorse(cx);
   // ファインダーのしるし
   cx.fillStyle='rgba(0,0,0,.25)'; cx.fillRect(0,0,W,FR.y); cx.fillRect(0,FR.y+FR.h,W,H-FR.y-FR.h); cx.fillRect(0,FR.y,FR.x,FR.h); cx.fillRect(FR.x+FR.w,FR.y,W-FR.x-FR.w,FR.h);
-  const ready=run && A && A.who==='shaio' && !A.shot && A.k>.92 && inFrame(); // 見た目どおり:全身がわくの中なら撮れる(隠れはじめでも)
+  const ready=run && A && A.who==='shaio' && !A.shot && inFrame() && visibleFrac()>.96; // 見た目どおり:体がほぼ全部見えていて、わくの中なら撮れる
   cx.strokeStyle=ready?'#3ddc84':'#ffd60a'; cx.lineWidth=ready?5:3; const k=ready?20:14; [[FR.x+5,FR.y+5,1,1],[FR.x+FR.w-5,FR.y+5,-1,1],[FR.x+5,FR.y+FR.h-5,1,-1],[FR.x+FR.w-5,FR.y+FR.h-5,-1,-1]].forEach(([x,y,a,b])=>{ cx.beginPath(); cx.moveTo(x,y+b*k); cx.lineTo(x,y); cx.lineTo(x+a*k,y); cx.stroke(); });
   photographer(cx);
   if(run && !tutDone && idleT>IDLE) shutterHint(cx,ready);
@@ -745,8 +765,9 @@ function shoot(){ tutEnd();
   shot.getContext('2d').drawImage(cv,FR.x*sx,FR.y*sx,FR.w*sx,FR.h*sx,0,0,344,360);
   const src=shot.toDataURL('image/jpeg',.85);
   let kind='miss';
-  if(A && !A.shot && A.k>.25 && A.who==='shaio' && touchFrame()){
-    kind=(A.k>.92 && inFrame())?'nice':'oshii';
+  const vf=visibleFrac();
+  if(A && !A.shot && vf>.15 && A.who==='shaio' && touchFrame()){
+    kind=(vf>.96 && inFrame())?'nice':'oshii';
   }
   photos.push({src,kind,name:(kind==='nice'&&A)?A.item.name:''}); $('thumb').style.backgroundImage='url('+src+')';
   flashT=.25;
