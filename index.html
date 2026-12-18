@@ -28,7 +28,10 @@
 .steps small{font-size:.9em;color:#e0457b;font-weight:700}
 .sbtn{flex:none;margin-bottom:auto;min-width:200px;min-height:50px;font-size:19px;box-shadow:0 4px 0 #c9a400,0 6px 16px rgba(0,0,0,.35);animation:pulse 1.4s ease-in-out infinite}
 @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
-body.pre .modes,body.pre .ctrl,body.endv .modes,body.endv .ctrl{visibility:hidden}
+body.pre .modes,body.pre .ctrl,body.endv .modes,body.endv .ctrl,body.cardv .modes,body.cardv .ctrl{visibility:hidden}
+body.cardv #cardOv{position:fixed;left:0;right:0;bottom:0;top:var(--hdr,56px);z-index:4;padding-bottom:max(12px,env(safe-area-inset-bottom))}
+#cardOv{overflow-y:auto}
+#cardBtn{position:sticky;bottom:0;flex:none;box-shadow:0 -6px 14px rgba(0,0,0,.35)}
 body.endv #endOv{position:fixed;left:0;right:0;bottom:0;top:var(--hdr,56px);z-index:4;overflow-y:auto;padding-bottom:max(12px,env(safe-area-inset-bottom));justify-content:center}
 .zkbar{cursor:pointer}
 body.pre #startOv{position:fixed;left:0;right:0;bottom:0;top:var(--hdr,56px);z-index:40;padding-bottom:max(12px,env(safe-area-inset-bottom))}
@@ -109,14 +112,14 @@ button:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
 .ov p{margin:0;font-size:14px}
 .btn{min-height:46px;padding:6px 28px;border-radius:23px;background:var(--yel);color:#000;border:0;font-size:17px;font-weight:700}
 .btn2{min-height:40px;padding:4px 18px;border-radius:20px;background:rgba(255,255,255,.15);border:0;font-size:14px}
-.pola{display:block;width:min(64%,200px,24dvh);padding:6px 6px 18px;background:#fff;border-radius:3px;box-shadow:0 6px 16px rgba(0,0,0,.45);transform:rotate(-2deg)}
+.pola{display:block;flex:none;width:min(56%,180px,22dvh);padding:6px 6px 18px;background:#fff;border-radius:3px;box-shadow:0 6px 16px rgba(0,0,0,.45);transform:rotate(-2deg)}
 .pola[hidden]{display:none}
 .card{width:100%;max-width:270px;background:#fff;color:#1c1c1e;border-radius:14px;padding:14px;text-align:left}
 .card .hd{display:flex;align-items:center;gap:10px;margin-bottom:6px}
 .screen .card canvas{position:static;inset:auto;width:48px;height:48px;flex:none;border-radius:10px;background:#f2ecfb}
 .card b{display:block;font-size:17px;color:#4b2c8f}
 .card small{display:block;font-size:12px;color:#6b6276}
-.card p{margin:0;font-size:14px;line-height:1.6}
+.card p{margin:0;font-size:13px;line-height:1.6}
 .card .tag{display:inline-block;margin-top:8px;padding:1px 8px;border-radius:9px;background:var(--kik);color:#fff;font-size:12px}
 .roll{flex:none;display:flex;gap:10px;width:100%;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px calc(50% - 11cqh);scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .roll::-webkit-scrollbar{display:none}
@@ -774,6 +777,7 @@ function showCard(m,src){
   $('card').querySelector('.tag').textContent='✓ 杵築ずかんに登録しました';
   $('cardOv').hidden=false; $('cardOv').scrollTop=0; $('cardBtn').focus({preventScroll:true});
 }
+new MutationObserver(()=>document.body.classList.toggle('cardv',!$('cardOv').hidden)).observe($('cardOv'),{attributes:true,attributeFilter:['hidden']}); // カードのときは、下のボタンの場所も使う
 $('cardBtn').addEventListener('click',()=>{
   $('cardOv').hidden=true;
   if(viewOnly){ viewOnly=false; if(paused2){ paused2=false; resume(); } return; }
