@@ -53,14 +53,23 @@ body.pre #startOv{position:fixed;left:0;right:0;bottom:0;top:var(--hdr,56px);z-i
 .zkid .certbtn{width:100%;margin-top:4px;color:#000;border:0;border-radius:20px;font-weight:700}
 .cert{width:min(100%,360px);max-height:100%;overflow-y:auto;background:linear-gradient(160deg,#fff8d6,#ffe9a8 60%,#ffd76a);color:#3b2a00;border:4px solid #e0a800;border-radius:18px;padding:10px 14px;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.5)}
 .cert-k{margin:0;font-size:11px;color:#7a5a00}
-.cert h3{margin:2px 0 6px;font-size:19px;line-height:1.3;color:#7a3e00}
-.cert-g{list-style:none;margin:0 auto 8px;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:6px;max-width:280px}
-.cert-g li{background:#fff;border-radius:10px;padding:4px 2px;display:flex;flex-direction:column;align-items:center;font-size:10px;line-height:1.2}
-.cert-g canvas{width:34px;height:34px}
+.cert h3{margin:2px 0 6px;font-size:18px;line-height:1.3;color:#7a3e00}
+.cert-g{list-style:none;margin:0 auto 6px;padding:0;display:grid;grid-template-columns:repeat(9,1fr);gap:3px;max-width:330px}
+.cert-g li{background:#fff;border-radius:8px;padding:2px;display:flex;flex-direction:column;align-items:center}.cert-g li span{display:none}
+.cert-g canvas{width:100%;height:auto;max-width:32px}
 .cert-no{margin:4px 0;font-size:13px}.cert-no b{display:block;font-size:26px;letter-spacing:.1em;color:#4b2c8f}
 .cert-t{margin:0 0 6px;font-size:13px;font-weight:700}
 .cert-m{margin:0 0 4px;font-size:12px;line-height:1.6}.cert-s{margin:0;font-size:10px;color:#7a5a00}
 .cert .close{margin-top:8px;min-height:40px}
+.secpage{margin:8px 0 4px;padding:8px 10px;border-radius:10px;background:#1f1a33;color:#e8e2ff}
+.secpage h4{margin:0 0 6px;font-size:13px;color:#ffd60a}
+.sec{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.sec button{width:100%;display:flex;flex-direction:column;align-items:center;gap:2px;background:#2c2648;border:0;border-radius:8px;padding:4px;color:#fff;font-size:11px}
+.sec img{height:38px;width:auto;object-fit:contain}.sec li.no img{filter:brightness(0) invert(1);opacity:.25}
+.secpage .small{margin:6px 0 0;font-size:11px;line-height:1.5;color:#cfc8ea}
+.cert-done{margin:8px auto 0;width:max-content;padding:4px 14px;border:3px solid #d62d2d;border-radius:8px;color:#d62d2d;font-weight:900;font-size:20px;transform:rotate(-6deg);display:flex;flex-direction:column;align-items:center;line-height:1.2}
+.cert-done small{font-size:10px;font-weight:700}
+.staff{margin-top:8px;background:none;border:1px dashed #9c7a1a;color:#7a5a00;border-radius:8px;font-size:11px;padding:4px 8px}
 .zkid{margin:10px 0 6px;padding:10px 12px;border:2px dashed #b9a6e8;border-radius:10px;background:#f6f1ff;color:#3b2a6b;font-size:13px;line-height:1.6}
 .zkid.done{border:3px solid #f2b400;background:#fff8d6}
 .zkid p{margin:0 0 6px}.zkid .zkno{font-size:15px;text-align:center}.zkid .zkno b{font-size:22px;letter-spacing:.08em;color:#4b2c8f}.zkid .small{font-size:11px;margin:0;color:#6b5d8f}
@@ -186,7 +195,7 @@ button:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
       <div class="res"><b>撮影おわり!</b></div>
       <div class="zkbar" data-open="zkDlg" role="button" tabindex="0" aria-label="杵築ずかんを見る"><div class="zkh">杵築ずかん <b id="endZk">0</b> / 9</div><div class="zkrow" id="zkRow"></div></div>
       <div class="roll" id="album" aria-label="撮った写真(横にスワイプ)"></div>
-      <div class="rollnav"><button class="rb" id="rPrev" aria-label="前の写真">‹</button><span id="rCount">1 / 10</span><button class="rb" id="rNext" aria-label="次の写真">›</button></div>
+      <div class="rollnav"><button class="rb" id="rPrev" aria-label="前の写真">‹</button><span id="rCount">1 / 7</span><button class="rb" id="rNext" aria-label="次の写真">›</button></div>
       <p class="pr0" id="endMsg"></p>
       <p class="pr1" id="endSub"></p>
       <button class="btn certbtn" id="certBtn" data-open="certDlg" hidden>コンプリート証明を見る</button>
@@ -233,7 +242,7 @@ button:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
 .vroll figcaption{font-size:15px}
 .vbar{display:flex;align-items:center;gap:16px;font-size:14px;color:#c9c9ce}
 .vclose{min-height:44px;padding:0 30px;border-radius:22px;background:var(--yel);color:#000;border:0;font-size:16px;font-weight:700}
-.dlg{position:fixed;inset:0;z-index:5;display:flex;align-items:center;justify-content:center;padding:14px;background:rgba(0,0,0,.7)}
+.dlg{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;padding:14px;background:rgba(0,0,0,.7)}
 .dlg[hidden]{display:none}
 .panel{width:min(100%,440px);max-height:100%;overflow-y:auto;background:var(--panel);border-radius:16px;padding:18px 18px 16px;-webkit-user-select:text;user-select:text}
 .panel h3{margin:0 0 8px;font-size:19px;color:var(--yel)}
@@ -254,6 +263,7 @@ button:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
     <p>撮れた名物のカードが集まります。押すと、もう一度読めます。</p>
     <ul class="zk" id="zkList"></ul>
     <p class="note" id="zkCount"></p>
+    <div class="secpage"><h4>ひみつのページ</h4><ul class="sec" id="secList"></ul><p class="small" id="secText"></p></div>
     <div class="zkid" id="zkInfo">
       <p id="zkGuide">9こ全部あつめると「<b>コンプリート証明</b>」が出ます。3月14日(日)のイベント当日に会場で見せると、景品をプレゼント!</p>
       <button class="btn certbtn" id="zkCert" data-open="certDlg" hidden>コンプリート証明を見る</button>
@@ -264,12 +274,14 @@ button:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
 <div class="dlg" id="certDlg" hidden role="dialog" aria-modal="true" aria-labelledby="certT">
   <div class="cert">
     <p class="cert-k">杵築ひいなめぐり シャッターチャンスゲーム</p>
-    <h3 id="certT">杵築ずかん<br>コンプリート証明</h3>
+    <h3 id="certT">杵築ずかん コンプリート証明</h3>
     <ul class="cert-g" id="certGrid"></ul>
     <p class="cert-no">あなたの番号<b id="certNo"></b></p>
     <p class="cert-t">完成日時 <span id="certTime"></span></p>
     <p class="cert-m">この画面をスクリーンショットして、<b>3月14日(日)</b>のイベント当日に会場でお見せください。景品をプレゼントいたします!</p>
-    <p class="cert-s">※同じ番号での景品のお受け取りは、1回かぎりです。</p>
+    <p class="cert-s">※景品はお一人さま1回かぎりです。受付で番号を記録します。</p>
+    <div class="cert-done" id="certDone" hidden>受付済<small id="certDoneT"></small></div>
+    <button class="staff" id="staffBtn" type="button">【スタッフ用】受付済みにする</button>
     <button class="close" data-close>とじる</button>
   </div>
 </div>
@@ -292,7 +304,7 @@ button:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
 <script>
 {
 // ===== 設定 =====
-const FILM = 10;   // フィルムの枚数
+const FILM = 7;    // フィルムの枚数(1回で全部はそろわない。2〜3回でコンプリート)
 const W = 300, H = 400;
 const $ = id => document.getElementById(id);
 const cv = $('cv'), cx = cv.getContext('2d');
@@ -633,9 +645,38 @@ Object.keys(zk).forEach(k=>{ if(!ITEMS.some(it=>it.s===k)) delete zk[k]; }); // 
 function isDone(){ return ITEMS.every(i=>zk[i.s]); }
 function doneAt(){ try{ return localStorage.getItem('pss_done'); }catch(e){ return null; } }
 function markDone(){ if(isDone() && !doneAt()){ try{ localStorage.setItem('pss_done',String(Date.now())); }catch(e){} } }
-function fillCert(){ markDone(); const ul=$('certGrid'); ul.textContent=''; ITEMS.forEach(it=>{ const li=document.createElement('li'); li.append(icon(it.s,true)); const t=document.createElement('span'); t.textContent=it.name; li.append(t); ul.append(li); });
+function recvAt(){ try{ return localStorage.getItem('pss_recv'); }catch(e){ return null; } }
+const fmtT=d=>{ const z=n=>String(n).padStart(2,'0'); return d.getFullYear()+'/'+z(d.getMonth()+1)+'/'+z(d.getDate())+' '+z(d.getHours())+':'+z(d.getMinutes()); };
+function showRecv(){ const r=recvAt(); $('certDone').hidden=!r; $('staffBtn').hidden=!!r; if(r) $('certDoneT').textContent=fmtT(new Date(+r)); }
+let staffArm=0;
+document.addEventListener('click',e=>{ const b=e.target.closest&&e.target.closest('#staffBtn'); if(!b) return;
+  if(Date.now()-staffArm>4000){ staffArm=Date.now(); b.textContent='もう一度押すと、受付済みになります'; setTimeout(()=>{ if(!recvAt()) b.textContent='【スタッフ用】受付済みにする'; },4000); return; } staffArm=0;
+  try{ localStorage.setItem('pss_recv',String(Date.now())); }catch(err){} showRecv(); beep(660,.08); });
+function fillCert(){ showRecv(); markDone(); const ul=$('certGrid'); ul.textContent=''; ITEMS.forEach(it=>{ const li=document.createElement('li'); li.append(icon(it.s,true)); const t=document.createElement('span'); t.textContent=it.name; li.append(t); ul.append(li); });
   $('certNo').textContent=myNo(); const d=new Date(+doneAt()||Date.now()); const z=n=>String(n).padStart(2,'0');
   $('certTime').textContent=d.getFullYear()+'/'+z(d.getMonth()+1)+'/'+z(d.getDate())+' '+z(d.getHours())+':'+z(d.getMinutes()); }
+// --- ひみつのページ(忍者くん・お侍さん・猫。撮ると見つかる。コンプリートには関係なし)---
+const SECRETS=[
+ {s:'ninja', name:'忍者くん', img:'ninja', text:'杵築の城下町にひそむ、なぞの忍者くん。塀の上を走ったり、壁にとけこんだり、どこから出てくるか分からない!'},
+ {s:'samurai', name:'お侍さん', img:'horse0', text:'馬に乗って、城下町を見回るお侍さん。杵築には、武家屋敷や石畳の坂道が今も残っています。'},
+ {s:'cat', name:'城下町の猫', img:'cat', text:'日なたぼっこが大好きな、城下町の猫。坂道をのんびりお散歩中。'}];
+let sec={}; try{ sec=JSON.parse(localStorage.getItem('pss_sec')||'{}'); }catch(e){}
+const saveSec=()=>{ try{ localStorage.setItem('pss_sec',JSON.stringify(sec)); }catch(e){} };
+const inFR=(l,t,r,b)=>{ const cx2=(l+r)/2, cy2=(t+b)/2; return cx2>FR.x+6 && cx2<FR.x+FR.w-6 && cy2>FR.y && cy2<FR.y+FR.h; }; // まん中がわくの中
+function secretInShot(){
+  if(A && (A.who==='ninja'||A.who==='cat') && A.k>.5){ const [x,y,s]=actorPos(); if(inFR(x-25*s,y-90*s,x+25*s,y)) return A.who; }
+  if(HORSE){ const hb=horseBox(); if(inFR(hb.l,hb.t,hb.r,HFOOT)) return 'samurai'; }
+  if(NJ && inFR(NJ.x,NJFOOT-NJH,NJ.x+NJH*.8,NJFOOT)) return 'ninja';
+  if(NJ2){ const x=NJ2.wx-cam; if(inFR(x-20,LAND-J2H,x+20,LAND)) return 'ninja'; }
+  if(NJ3 && NJ3.t>1.4 && NJ3.t<4.8){ const x=NJ3.wx-cam; if(inFR(x-20,MFOOT-MH,x+20,MFOOT)) return 'ninja'; }
+  return null; }
+function buildSec(){ const ul=$('secList'); if(!ul) return; ul.textContent='';
+  SECRETS.forEach(it=>{ const li=document.createElement('li'); const got=!!sec[it.s]; if(!got) li.className='no';
+    const b=document.createElement('button'); b.disabled=!got; b.setAttribute('aria-label',got?it.name:'まだ見つけていない');
+    const im=document.createElement('img'); im.src=EMB[it.img]; im.alt=''; b.append(im); const t=document.createElement('span'); t.textContent=got?it.name:'???'; b.append(t);
+    if(got) b.addEventListener('click',()=>{ $('secText').textContent=it.name+':'+it.text; });
+    li.append(b); ul.append(li); });
+  $('secText').textContent=Object.keys(sec).length?'カードを押すと、説明が読めます。':'忍者くん・お侍さん・猫を撮ると、ここに入ります。'; }
 // スマホごとの番号(スクショの使い回しを防ぐため)。一度決まったら変わらない
 let MYNO=null;
 function myNo(){ if(MYNO) return MYNO; try{ MYNO=localStorage.getItem('pss_no'); }catch(e){}
@@ -748,11 +789,11 @@ function render(){
   // ファインダーのしるし
   cx.fillStyle='rgba(0,0,0,.25)'; cx.fillRect(0,0,W,FR.y); cx.fillRect(0,FR.y+FR.h,W,H-FR.y-FR.h); cx.fillRect(0,FR.y,FR.x,FR.h); cx.fillRect(FR.x+FR.w,FR.y,W-FR.x-FR.w,FR.h);
   const ready=run && A && A.who==='shaio' && !A.shot && inFrame() && visibleFrac()>.96; // 見た目どおり:体がほぼ全部見えていて、わくの中なら撮れる
-  cx.strokeStyle=ready?'#3ddc84':'#ffd60a'; cx.lineWidth=ready?5:3; const k=ready?20:14; [[FR.x+5,FR.y+5,1,1],[FR.x+FR.w-5,FR.y+5,-1,1],[FR.x+5,FR.y+FR.h-5,1,-1],[FR.x+FR.w-5,FR.y+FR.h-5,-1,-1]].forEach(([x,y,a,b])=>{ cx.beginPath(); cx.moveTo(x,y+b*k); cx.lineTo(x,y); cx.lineTo(x+a*k,y); cx.stroke(); });
+  cx.strokeStyle=ready?'#3ddc84':'#ffd60a'; cx.lineWidth=ready?5:3; const k=ready?20:14, pu=ready?Math.abs(Math.sin(tAll*14))*4:0; /* 撮れるときは、角がピクピク動く */ [[FR.x+5+pu,FR.y+5+pu,1,1],[FR.x+FR.w-5-pu,FR.y+5+pu,-1,1],[FR.x+5+pu,FR.y+FR.h-5-pu,1,-1],[FR.x+FR.w-5-pu,FR.y+FR.h-5-pu,-1,-1]].forEach(([x,y,a,b])=>{ cx.beginPath(); cx.moveTo(x,y+b*k); cx.lineTo(x,y); cx.lineTo(x+a*k,y); cx.stroke(); });
   photographer(cx);
   if(run && !tutDone && idleT>IDLE) shutterHint(cx,ready);
-  if(run){ const t='のこり '+film+' まい'; cx.font='bold 11px "Hiragino Maru Gothic ProN","Hiragino Sans",sans-serif'; cx.textAlign='center'; cx.textBaseline='middle';
-    const w=cx.measureText(t).width+16; const py=FR.y-24; rr(cx,FR.x+FR.w/2-w/2,py,w,18,9,'rgba(0,0,0,.6)'); cx.fillStyle=film<=3?'#ffd60a':'#fff'; cx.fillText(t,FR.x+FR.w/2,py+9.5); } // 写真に写りこまないよう、わくの外に
+  if(run){ const t=ready?'いまだ! 撮って!':'のこり '+film+' まい'; cx.font='bold 11px "Hiragino Maru Gothic ProN","Hiragino Sans",sans-serif'; cx.textAlign='center'; cx.textBaseline='middle';
+    const w=cx.measureText(t).width+16; const py=FR.y-24; rr(cx,FR.x+FR.w/2-w/2,py,w,18,9,ready?'rgba(30,150,80,.95)':'rgba(0,0,0,.6)'); cx.fillStyle=ready?'#fff':(film<=2?'#ffd60a':'#fff'); cx.fillText(t,FR.x+FR.w/2,py+9.5); } // 写真に写りこまないよう、わくの外に
   if(flashT>0){ cx.fillStyle='rgba(255,255,255,'+(flashT/.25)+')'; cx.fillRect(0,0,W,H); }
 }
 function stamp(t,k){ const e=$('stamp'); e.textContent=t; e.className='stamp '+k; void e.offsetWidth; e.classList.add('on'); clearTimeout(stamp.t); stamp.t=setTimeout(()=>e.classList.remove('on'),850); }
@@ -775,7 +816,10 @@ function shoot(){ tutEnd();
   if(kind==='nice'){ bestN++; [1320,1760].forEach((f,i)=>setTimeout(()=>beep(f,.1,'triangle',.06),i*90));
     const it=A.item; taken.add(it.s); shotOf[it.s]=src; stamp('ナイスショット!','nice'); run=false; $('shutBtn').disabled=true; setTimeout(()=>showCard({kind:'item',d:it},src),600); return; }
 
-  if(kind==='oshii'){ stamp('おしい!','peek'); beep(520,.12,'square',.04); }
+  const sc=kind!=='nice'?secretInShot():null; // ひみつのキャラが写っていたら、そちらを優先
+  if(kind==='oshii' && !sc){ stamp('おしい!','peek'); beep(520,.12,'square',.04); }
+  else { if(sc){ const it=SECRETS.find(x=>x.s===sc); const isNew=!sec[sc]; sec[sc]=1; saveSec(); buildSec(); photos[photos.length-1].kind='secret'; photos[photos.length-1].name=it.name;
+    stamp((isNew?'ひみつ発見! ':'')+it.name,'nice'); [990,1320].forEach((f,i)=>setTimeout(()=>beep(f,.09,'triangle',.05),i*80)); } }
   if(film<=0) setTimeout(end,900);
 }
 
@@ -830,7 +874,7 @@ const LABEL={nice:'★ナイスショット',oshii:'おしい!',miss:''};
 function photoFig(ph,i,tap){
   const f=document.createElement('figure'); if(ph.kind==='nice') f.className='best';
   const im=document.createElement('img'); im.src=ph.src; im.alt=(i+1)+'枚目の写真'+(LABEL[ph.kind]?':'+LABEL[ph.kind]:'')+(ph.name?'('+ph.name+')':'');
-  const cap=document.createElement('figcaption'); cap.textContent=ph.kind==='nice'?'★ '+ph.name:(ph.kind==='oshii'?'おしい!':'');
+  const cap=document.createElement('figcaption'); cap.textContent=ph.kind==='nice'?'★ '+ph.name:(ph.kind==='oshii'?'おしい!':(ph.kind==='secret'?'ひみつ:'+ph.name:''));
   if(tap){ const b=document.createElement('button'); b.setAttribute('aria-label',(i+1)+'枚目を大きく見る'); b.append(im); b.addEventListener('click',()=>openViewer(i)); f.append(b,cap); }
   else f.append(im,cap);
   return f;
@@ -850,7 +894,7 @@ function start(){
 }
 // ===== ずかん =====
 document.addEventListener('click',e=>{ const b=e.target.closest('[data-open="certDlg"]'); if(b) fillCert(); },true);
-function buildZk(){
+function buildZk(){ buildSec();
   const ul=$('zkList'); ul.textContent='';
   ITEMS.forEach(it=>{ const li=document.createElement('li'); const got=!!zk[it.s]; if(!got) li.className='no';
     const b=document.createElement('button'); b.disabled=!got; b.setAttribute('aria-label',got?it.name+'のカードを読む':'まだ見つけていないカード');
@@ -890,7 +934,7 @@ const RUBY_SRC=`[杵築市|きつきし][商工会|しょうこうかい][青年
 [坂下広場|さかしたひろば] [酢屋|すや] [薬用植物|やくようしょくぶつ] [桔梗|ききょう] [風車|かざぐるま] [最終日|さいしゅうび] [材料費|ざいりょうひ] [紹介文|しょうかいぶん]
 [撮影|さつえい] [写真|しゃしん] [名物|めいぶつ] [情報|じょうほう] [開催|かいさい] [一度|いちど] [日時|にちじ] [場所|ばしょ] [主催|しゅさい] [景色|けしき] [大会|たいかい] [容器|ようき] [無料|むりょう]
 [全身|ぜんしん] [半身|はんしん] [全部|ぜんぶ] [名前|なまえ] [栽培|さいばい] [面積|めんせき] [生薬|しょうやく] [横切|よこぎ] [忍者|にんじゃ] [元気|げんき] [掃除|そうじ] [宇宙人|うちゅうじん] [登録|とうろく] [結果|けっか] [美味|おい]
-[良|よ]い [証明|しょうめい] [日時|にちじ] [地図|ちず] [友|とも]だち [名物|めいぶつ] [全身|ぜんしん] [緑|みどり] [恥|は]ずかし [登場|とうじょう] [発信|はっしん] [景品|けいひん] [完成|かんせい] [会場|かいじょう] [当日|とうじつ] [番号|ばんごう] [受|う]け[取|と]り [回|かい] [登場|とうじょう] [隠|かく]れて [撮|と] [屋|や] シャイ[山|やま] シャイ[夫|お] シャイ[美|み] [出|だ]す [出|で] [他|ほか] [納|おさ]め [詳|くわ]しい [集|あつ] [押|お] [読|よ] [見立|みた] [同|おな]じ [入|い]れ [入|はい] [配|くば] [作|つく] [持|も] [帰|かえ] [方|かた] [遊|あそ] [角|かど] [緑|みどり] [光|ひか] [丸|まる] [写|うつ]っ [写|うつ]る [画面|がめん] [店|みせ] [仮|かり] [育|そだ] [広|ひろ] [根|ね] [昔|むかし] [使|つか] [開|ひら] [猫|ねこ] [走|はし] [通|とお] [子|こ] [人|ひと] [坂|さか] [見|み] [来|き] [行|い] [隠|かく] [待|ま] [枚目|まいめ] [大|おお]きく [枚|まい] [音|おと] [円|えん] [飛|と] [次|つぎ] [短|みじか]`;
+[良|よ]い スタッフ[用|よう] [発見|はっけん] [侍|さむらい] [猫|ねこ] [受付済|うけつけず] [受付|うけつけ] [記録|きろく] [一人|ひとり] [武家屋敷|ぶけやしき] [石畳|いしだたみ] [坂道|さかみち] [見回|みまわ] [日|ひ]なた [散歩中|さんぽちゅう] [散歩|さんぽ] [塀|へい] [壁|かべ] [分|わ]から [馬|うま] [今|いま] [残|のこ] [大好|だいす]き [説明|せつめい] [押|お]す [証明|しょうめい] [日時|にちじ] [地図|ちず] [友|とも]だち [名物|めいぶつ] [全身|ぜんしん] [緑|みどり] [恥|は]ずかし [登場|とうじょう] [発信|はっしん] [景品|けいひん] [完成|かんせい] [会場|かいじょう] [当日|とうじつ] [番号|ばんごう] [受|う]け[取|と]り [回|かい] [登場|とうじょう] [隠|かく]れて [撮|と] [屋|や] シャイ[山|やま] シャイ[夫|お] シャイ[美|み] [出|だ]す [出|で] [他|ほか] [納|おさ]め [詳|くわ]しい [集|あつ] [押|お] [読|よ] [見立|みた] [同|おな]じ [入|い]れ [入|はい] [配|くば] [作|つく] [持|も] [帰|かえ] [方|かた] [遊|あそ] [角|かど] [緑|みどり] [光|ひか] [丸|まる] [写|うつ]っ [写|うつ]る [画面|がめん] [店|みせ] [仮|かり] [育|そだ] [広|ひろ] [根|ね] [昔|むかし] [使|つか] [開|ひら] [猫|ねこ] [走|はし] [通|とお] [子|こ] [人|ひと] [坂|さか] [見|み] [来|き] [行|い] [隠|かく] [待|ま] [枚目|まいめ] [大|おお]きく [枚|まい] [音|おと] [円|えん] [飛|と] [次|つぎ] [短|みじか]`;
 const RUBY=RUBY_SRC.split(/\s+/).filter(Boolean).map(t=>{ const segs=[]; t.replace(/\[([^|\]]+)\|([^\]]+)\]|([^\[]+)/g,(m,a,b,c)=>{ segs.push(c!==undefined?[c,'']:[a,b]); }); return {key:segs.map(s=>s[0]).join(''),segs}; }).sort((a,b)=>b.key.length-a.key.length);
 const HASK=/[\u4e00-\u9fff々]/;
 function rubyFrag(str){
